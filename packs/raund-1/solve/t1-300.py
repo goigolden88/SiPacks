@@ -9,4 +9,6 @@ for cut in range(1, 8):
         good.append(cut)
 print("подходят:", good)
 assert good == [3, 5]
-print("3 или 5")
+places = {min(cut, 8 - cut) for cut in good}   # счёт от ближнего конца
+assert len(places) == 1
+print(places.pop())

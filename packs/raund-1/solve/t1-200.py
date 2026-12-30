@@ -19,4 +19,4 @@ for _ in range(20000):
     leads.add(lead(deck))
 print("отрыв в парах бывает:", leads)
 assert leads == {0}
-print("Проиграл", 12 * 5)
+print(12 * 5)
