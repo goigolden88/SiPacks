@@ -505,3 +505,173 @@ themes:
           - https://folklore.usc.edu/theatrical-folklore-the-macbeth-curse-the-scottish-play/
           - https://ru.wikipedia.org/wiki/Герострат
           - https://ru.wikipedia.org/wiki/Храм_Артемиды_Эфесской
+
+  - name: ГОСТ в дом
+    mechanic: 15
+    comment: "Жизнь человека по стандартам. В каждом списке десять пунктов, два придуманы. Ответ — номера обеих выдумок подряд, от меньшего к большему: 3 и 8 — это 38."
+    questions:
+      - price: 100
+        text: |
+          Ребёнку нет и семи, а бумаг на него уже стопка. На восемь пунктов в России есть или был свой государственный стандарт, два мы придумали. Какие?
+          Стандарт пишут на вещь, на услугу за деньги или на опыт в лаборатории, на частную жизнь — нет.
+          Впишите оба номера подряд, от меньшего к большему: 3 и 8 — это 38.
+          1. Соски-пустышки
+          2. Коляски детские
+          3. Подгузники детские
+          4. Сказка на ночь. Общие требования
+          5. Горки зимние
+          6. Карусели для детских площадок
+          7. Пюре овощное для детского питания
+          8. Уход и присмотр за детьми. Общие требования
+          9. Поцелуй в ушибленное место. Порядок применения
+          10. Кровати детские. Размеры
+        answer: "49"
+        answer_type: number
+        deviation: "0"
+        comment: "Стандарт пишут на вещь, услугу за деньги или опыт в лаборатории. Сказка и поцелуй — дело семейное. Присмотр за детьми — настоящий: это услуга нянь, ГОСТ Р 57597-2017."
+        showman: "Придуманы пункты 4 и 9. Названы оба в другом порядке — засчитать."
+        false_at: [4, 9]
+        checked: 2026-12-30
+        sources:
+          - "1. ГОСТ 34870-2022, прежде ГОСТ Р 51068-97: https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/13/gost_34870-2022_mezhgosudarstvennyy_standart_soski_detskie.html ; https://base.garant.ru/5921769/"
+          - "2. ГОСТ 19245-2023, прежде ГОСТ 19245-93: https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/12/gost_19245-2023_mezhgosudarstvennyy_standart_kolyaski.html ; https://www.armstandard.am/en/standart/17664"
+          - "3. ГОСТ Р 52557-2020: https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/11/gost_r_52557-2020_natsionalnyy_standart_rossiyskoy.html ; https://regulation.eaeunion.org/upload/iblock/2fa/s83hb2t7wc3hg6oz9sezd6o6h7l5npfi/pd_09092021_att.pdf"
+          - "5. ГОСТ Р 56987-2016: https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/14/gost_r_56987-2016_natsionalnyy_standart_rossiyskoy.html ; https://gimnazia-27.gosuslugi.ru/netcat_files/userfiles/Profilaktika/Gorki.pdf"
+          - "6. ГОСТ 34614.5-2024, прежде ГОСТ Р 52300-2013: https://cn.gostinfo.ru/catalog/Details/?id=7582807 ; https://base.garant.ru/70696904/"
+          - "7. ГОСТ Р 702.1.035-2024, прежде ГОСТ Р 54628-2011: https://cn.gostinfo.ru/catalog/Details/?id=7530520 ; https://base.garant.ru/71563968"
+          - "8. ГОСТ Р 57597-2017 и ГОСТ Р 71249-2024: https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/13/gost_r_57597-2017_natsionalnyy_standart_rossiyskoy.html ; https://mel.fm/novosti/5890347-rosstandart-prinyal-pervy-v-strane-gost-dlya-nyan-i-beybisitterov"
+          - "10. ГОСТ 19301.3-2022: https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/13/gost_19301_3-2022_mezhgosudarstvennyy_standart_mebel.html ; https://docs.cntd.ru/document/1200017675"
+          - "4. Выдумка, поиск 30.12.2026: «ГОСТ \"Сказка на ночь\" общие требования национальный стандарт» — нет; ближайшее — ГОСТ Р 70996-2023, детские развлечения"
+          - "9. Выдумка, поиск 30.12.2026: «ГОСТ \"поцелуй\" ушибленное место порядок применения стандарт» — нет; одни инструкции по первой помощи"
+      - price: 200
+        text: |
+          Школа. Восемь стандартов настоящие, действующие или прежние, а два сочинили мы. Найдите сочинённые.
+          Стандарт пишут на вещь, на услугу за деньги или на опыт в лаборатории, на частную жизнь — нет.
+          Впишите оба номера подряд, от меньшего к большему: 3 и 8 — это 38.
+          1. Тетради школьные
+          2. Записка от родителей. Перечень уважительных причин
+          3. Доски классные
+          4. Стулья ученические
+          5. Ранцы и портфели ученические
+          6. Пробирки лабораторные
+          7. Прозвища одноклассников. Термины и определения
+          8. Карандаши
+          9. Школьная форма
+          10. Лыжи
+        answer: "27"
+        answer_type: number
+        deviation: "0"
+        comment: "Всё настоящее можно выпустить на фабрике и принять партией. Записку и прозвища — нельзя. «Термины и определения» — обычный заголовок стандарта, но словари пишут для дела, а не для дразнилок."
+        showman: "Придуманы пункты 2 и 7. Названы оба в другом порядке — засчитать."
+        false_at: [2, 7]
+        checked: 2026-12-30
+        sources:
+          - "1. ГОСТ 12063-89 (отменён в 2023): https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/26/gost_12063-89_gosudarstvennyy_standart_soyuza_ssr_tetradi.html ; https://mel.fm/novosti/4573982-rosstandart-vpervyye-za-35-let-prinyali-novy-gost-na-tetradi"
+          - "3. ГОСТ 20064-2024, прежде ГОСТ 20064-86: https://files.stroyinf.ru/Index/83/83722.htm ; https://www.armstandard.am/en/standart/22289"
+          - "4. ГОСТ 11016-2024, прежде ГОСТ 11016-93: https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/20/gost_11016-93_iso_5970-79_mezhgosudarstvennyy_standart.html ; https://prg.kz/m/amp/document/30191928"
+          - "5. ГОСТ 35096-2024: https://garant.ru/news/2221255 ; https://www.bfm.ru/news/580060"
+          - "6. ГОСТ 1770-74: https://ru.wikipedia.org/wiki/Пробирка ; https://ru.wikipedia.org/wiki/Мерный_цилиндр"
+          - "8. ГОСТ 35297-2025: https://habr.com/ru/articles/1008260 ; https://garant.ru/news/2221255"
+          - "9. ГОСТ Р 71582-2024: https://cn.gostinfo.ru/catalog/Details/?id=7582031 ; https://mel.fm/novosti/4516092-novy-gosttrebovaniyami-k-shkolnoy-forme-ustanavlivayet-chto-odezhda-dolzhna-bytudobnoy-estetichnoy-i"
+          - "10. ГОСТ 17043-90: https://files.stroyinf.ru/Index/10/10610.htm ; https://dnaop.com/html/65895/doc-%D0%93%D0%9E%D0%A1%D0%A2_17043-90"
+          - "2. Выдумка, поиск 30.12.2026: «ГОСТ записка от родителей в школу стандарт форма Росстандарт» — нет; только школьная форма и оформление документов"
+          - "7. Выдумка, поиск 30.12.2026: «ГОСТ прозвища термины и определения национальный стандарт» — нет; только словари других областей"
+      - price: 300
+        text: |
+          Взрослый человек у себя дома. Государство стандартизовало здесь восемь пунктов, два добавили мы. Какие два наши?
+          Стандарт пишут на вещь, на услугу за деньги или на опыт в лаборатории, на частную жизнь — нет.
+          Впишите оба номера подряд, от меньшего к большему: 3 и 8 — это 38.
+          1. Самовары электрические
+          2. Бумага туалетная
+          3. Фигуры мужчин типовые. Классификация
+          4. Обувь домашняя
+          5. Чай. Приготовление настоя
+          6. Гости в квартире. Нормы угощения
+          7. Устойчивость окраски ткани к поту
+          8. Посуда столовая. Очерёдность мытья в семье
+          9. Услуги парикмахерских
+          10. Спички
+        answer: "68"
+        answer_type: number
+        deviation: "0"
+        comment: "Чай заваривают по стандарту дегустаторы: ГОСТ ISO 3103-2013. Фигуры мужчин разложены по полочкам для швейных фабрик: ГОСТ 31399-2009. А гостей и посуду проверять некому — это жизнь, а не товар."
+        showman: "Придуманы пункты 6 и 8. Названы оба в другом порядке — засчитать."
+        false_at: [6, 8]
+        checked: 2026-12-30
+        sources:
+          - "1. ГОСТ 7400-81: https://ru.wikipedia.org/wiki/Электрочайник ; https://dnaop.com/html/68884/doc-%D0%93%D0%9E%D0%A1%D0%A2_7400-81"
+          - "2. ГОСТ Р 52354-2025, прежде ГОСТ Р 52354-2005: https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/14/gost_r_52354-2005_natsionalnyy_standart_rossiyskoy.html ; https://pnz.ru/laws/s-1-iyunya-vstupaet-v-silu-novyj-gost-na-tualetnuyu-bumagu-kak-izmenitsya-shirina-rulonov/"
+          - "3. ГОСТ 31399-2009: https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/21/gost_31399-2009_mezhgosudarstvennyy_standart_klassifikatsiya.html ; https://irbis.amursu.ru/DigitalLibrary/AmurSU_Edition/11504.pdf"
+          - "4. ГОСТ 1135-2005: https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/21/gost_1135-2005_mezhgosudarstvennyy_standart_obuv_domashnyaya.html ; https://dnaop.com/html/63076/doc-%D0%93%D0%9E%D0%A1%D0%A2_1135-2005"
+          - "5. ГОСТ ISO 3103-2013: https://prg.kz/m/amp/document/33410680/ ; https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/19/gost_32572-2013_mezhgosudarstvennyy_standart_chay.html"
+          - "7. ГОСТ 9733.6-83: https://docs.cntd.ru/document/1200018522 ; https://www.roskachestvo.gov.ru/upload/iblock/38a/hicv98vmbj6a14xbyfn7u5gcglosv0z7/Otchet-TT_2024.4-_1_.pdf"
+          - "9. ГОСТ Р 51142-98: https://ru.wikipedia.org/wiki/Парикмахерская"
+          - "10. ГОСТ 1820-2001: https://ru.wikipedia.org/wiki/Спички ; https://rulaws.ru/acts/Postanovlenie-Gosstandarta-RF-ot-06.03.2002-N-86-st/"
+          - "6. Выдумка, поиск 30.12.2026: «ГОСТ приём гостей дома нормы угощения стандарт гостеприимство» — нет; только общепит"
+          - "8. Выдумка, поиск 30.12.2026: «ГОСТ мытьё посуды вручную домашние условия порядок национальный стандарт» — нет; есть ГОСТ 33779-2016 на моющее средство"
+      - price: 400
+        text: |
+          Наконец отпуск, а там и праздники. Под стандартом и здесь восемь пунктов из десяти. Какие два — наша выдумка?
+          Стандарт пишут на вещь, на услугу за деньги или на опыт в лаборатории, на частную жизнь — нет.
+          Впишите оба номера подряд, от меньшего к большему: 3 и 8 — это 38.
+          1. Услуги пляжей
+          2. Горки тюбинговые
+          3. Тосты застольные. Общие требования
+          4. Карты винные. Рекомендации по содержанию
+          5. Хурма свежая
+          6. Парки верёвочные
+          7. Услуги бань и душевых
+          8. Изделия пиротехнические
+          9. Услуги по маникюру и педикюру
+          10. Фотографии отпускные. Условия показа гостям
+        answer: "310"
+        answer_type: number
+        deviation: "0"
+        comment: "Винную карту продаёт ресторан, хурму — магазин, горку — парк. Тост говорят даром, а снимки гости смотрят поневоле: ни товара, ни услуги. Стандарт на винные карты — ГОСТ Р 71775-2024, с апреля 2025 года."
+        showman: "Придуманы пункты 3 и 10. Названы оба в другом порядке — засчитать."
+        false_at: [3, 10]
+        checked: 2026-12-30
+        sources:
+          - "1. ГОСТ Р 55698-2013: https://cn.gostinfo.ru/catalog/Details/?id=5319012 ; https://tourism.tatarstan.ru/file/pub/pub_3730625.pdf"
+          - "2. ГОСТ Р 72482-2025: https://www.rbc.ru/life/news/6953743a9a79472a7d04d6e5 ; https://xn--90aivcdt6dxbc.xn--p1ai/articles/news/v-rossii-vveli-edinye-trebovaniya-bezopasnosti-dlya-tyubingovykh-gorok/"
+          - "4. ГОСТ Р 71775-2024: https://rbc.ru/wine/news/67406fc59a7947705fa49e2c ; https://secrets.tbank.ru/novosti/gost-vinnie-karty/"
+          - "5. ГОСТ 35037-2023: https://www.rbc.ru/wine/news/69afcc8b9a7947876d9d68b7 ; https://life.ru/p/1853673"
+          - "6. ГОСТ Р 56986-2023: https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/0/gost_r_56986-2023_natsionalnyy_standart_rossiyskoy.html ; https://www.consultant.ru/law/podborki/verevochnyj_park/"
+          - "7. ГОСТ 32670-2014, прежде ГОСТ Р 52493-2005: https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/14/gost_32670-2014_mezhgosudarstvennyy_standart_uslugi_bytovye.html ; https://cn.gostinfo.ru/catalog/Details/?id=4159325"
+          - "8. ГОСТ 33732-2016: https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/13/gost_33732-2016_mezhgosudarstvennyy_standart_izdeliya.html ; https://cn.gostinfo.ru/catalog/Details/?id=6636711"
+          - "9. ГОСТ Р 72319-2025: https://snob.ru/news/rosstandart-utverdil-gost-dlia-manikiura-i-pedikiura/ ; https://finance.mail.ru/article/v-rossii-s-aprelya-vvodyat-novyj-gost-na-manikyur-69200343/"
+          - "3. Выдумка, поиск 30.12.2026: «ГОСТ застольный тост продолжительность национальный стандарт Росстандарт» — нет; только винные карты и блюда общепита"
+          - "10. Выдумка, поиск 30.12.2026: «ГОСТ фотографии из отпуска любительские порядок показа стандарт» — нет; только услуги фотографов и техника"
+      - price: 500
+        text: |
+          Старость и то, что после неё. На восемь пунктов есть отдельный государственный стандарт, на два — нет. Укажите эти два.
+          Стандарт пишут на вещь, на услугу за деньги или на опыт в лаборатории, на частную жизнь — нет.
+          Впишите оба номера подряд, от меньшего к большему: 3 и 8 — это 38.
+          1. Завещание. Требования к оформлению
+          2. Очки корригирующие
+          3. Аппараты слуховые
+          4. Трости
+          5. Социальные услуги пожилым
+          6. Услуги по проведению похорон
+          7. Соболезнования. Общие требования к тексту
+          8. Услуги крематориев
+          9. Установка намогильных сооружений
+          10. Услуги ритуальные. Термины и определения
+        answer: "17"
+        answer_type: number
+        deviation: "0"
+        comment: "Завещание оформляют по закону: статьи 1124–1125 Гражданского кодекса, а ГОСТ Р 7.0.97 — о служебных бумагах. Соболезнование — личные слова. Остальное кто-то делает или оказывает за деньги."
+        showman: "Придуманы пункты 1 и 7. Названы оба в другом порядке — засчитать."
+        false_at: [1, 7]
+        checked: 2026-12-30
+        sources:
+          - "2. ГОСТ Р 51193-2009: https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/17/gost_r_51193-2009_natsionalnyy_standart_rossiyskoy.html ; https://www.lensmaster.ru/upload/docs/2%20-%20Национальный%20стандарт%20ГОСТ.pdf"
+          - "3. ГОСТ Р 51024-2012: https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/18/gost_r_51024-2012_natsionalnyy_standart_rossiyskoy.html ; https://tiflocentre.ru/documents/gost-r-51024-2022.php"
+          - "4. ГОСТ Р 58281-2022 и ГОСТ Р 59884-2021: https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/9/gost_r_58281-2022_natsionalnyy_standart_rossiyskoy.html ; https://tiflocentre.ru/documents/gost-r-59884-2021.php"
+          - "5. ГОСТ Р 53058-2013, с 01.10.2026 — новая редакция: https://docs.cntd.ru/document/1200107240 ; https://pravo.ppt.ru/prikaz/rosstandart/n-160-st-328465"
+          - "6. ГОСТ Р 54611-2011: https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/18/gost_r_54611-2011_natsionalnyy_standart_rossiyskoy.html ; https://rulaws.ru/acts/Pismo-Rosstandarta-ot-08.12.2017-N-20602-OM_03/"
+          - "8. ГОСТ Р 53999-2010: https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/19/gost_r_53999-2010_natsionalnyy_standart_rossiyskoy.html ; https://rulaws.ru/acts/Pismo-Rosstandarta-ot-08.12.2017-N-20602-OM_03/"
+          - "9. ГОСТ Р 59404-2021: https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/1/gost_r_59404-2021_natsionalnyy_standart_rossiyskoy.html ; https://www.normacs.info/projects/7137"
+          - "10. ГОСТ 32609-2014, прежде ГОСТ Р 53107-2008: https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/23/gost_r_53107-2008_natsionalnyy_standart_rossiyskoy.html ; https://ru.wikisource.org/wiki/ГОСТ_Р_53107—2008"
+          - "1. Выдумка, поиск 30.12.2026: «ГОСТ завещание требования к оформлению национальный стандарт» — нет; ГОСТ Р 7.0.97 только о служебных документах"
+          - "7. Выдумка, поиск 30.12.2026: «ГОСТ соболезнования текст общие требования национальный стандарт» — нет; только служебные документы"
