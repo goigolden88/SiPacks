@@ -771,7 +771,7 @@ themes:
           4. Игрушки ёлочные
           5. Карты винные. Рекомендации по содержанию
           6. Услуги бань и душевых
-          7. Гирлянды электрические ёлочные. Общие технические условия
+          7. Гирлянды световые. Общие технические условия
           8. Горки тюбинговые
         duration: 60
         answer: "34"
@@ -788,7 +788,7 @@ themes:
           - "4. Стандарта нет, поиск 30.12.2026: «ГОСТ украшения ёлочные», «ОСТ, РСТ РСФСР ёлочные игрушки», «советский ГОСТ ёлочные игрушки» — только гирлянды; глава Росстандарта говорит то же: https://finance.mail.ru/article/rosstandart-ne-poluchal-predlozhenij-po-razrabotke-gostov-na-elochnye-igrushki-69193870/"
           - "5. ГОСТ Р 71775-2024: https://rbc.ru/wine/news/67406fc59a7947705fa49e2c ; https://secrets.tbank.ru/novosti/gost-vinnie-karty/"
           - "6. ГОСТ 32670-2014, прежде ГОСТ Р 52493-2005: https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/14/gost_32670-2014_mezhgosudarstvennyy_standart_uslugi_bytovye.html ; https://cn.gostinfo.ru/catalog/Details/?id=4159325"
-          - "7. ГОСТ Р 50655-94 и ГОСТ 30337-95: https://meganorm.ru/Data1/31/31734/index.htm ; https://dnaop.com/html/76416/doc-%D0%93%D0%9E%D0%A1%D0%A2_30337-95"
+          - "7. ГОСТ Р 50655-94 и ГОСТ 30337-95, приложение А — ёлочные; взамен ГОСТ IEC 60598-2-20-2012: https://meganorm.ru/Data1/31/31734/index.htm ; https://dnaop.com/html/76416/doc-%D0%93%D0%9E%D0%A1%D0%A2_30337-95"
           - "8. ГОСТ Р 72482-2025: https://www.rbc.ru/life/news/6953743a9a79472a7d04d6e5 ; https://xn--90aivcdt6dxbc.xn--p1ai/articles/news/v-rossii-vveli-edinye-trebovaniya-bezopasnosti-dlya-tyubingovykh-gorok/"
       - price: 500
         text: |
