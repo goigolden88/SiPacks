@@ -1,0 +1,285 @@
+name: Проверочный
+themes:
+  - name: Самозванец в строю
+    mechanic: 1                       # номер карточки из mechanics/; 0 — без механики
+    comment: Четыре числа, одно не из этой компании. Назовите его.
+    questions:
+      - price: 100
+        text: |
+          Простые числа:
+          1. 83
+          2. 91
+          3. 97
+          4. 101
+        answer: "91"
+        comment: 91 = 7 × 13.
+        false_at: 2                   # место ложного пункта; несколько — [2, 4]
+        solver: samozvanets-100.py    # перебор из solve/; последняя строка вывода — ответ
+      - price: 200
+        text: |
+          Квадраты целых чисел:
+          1. 144
+          2. 196
+          3. 225
+          4. 250
+        answer: "250"
+        comment: Рядом есть 256 — шестнадцать в квадрате.
+        false_at: 4
+        solver: samozvanets-200.py
+      - price: 300
+        text: |
+          Степени двойки:
+          1. 514
+          2. 256
+          3. 1024
+          4. 4096
+        answer: "514"
+        comment: Настоящая — 512.
+        false_at: 1
+        solver: samozvanets-300.py
+      - price: 400
+        type: secret
+        secret: {theme: Кролики Леонардо, price: 700, to: exceptCurrent}   # цена — число или [от, до, шаг]
+        text: |
+          Числа Фибоначчи:
+          1. 34
+          2. 55
+          3. 88
+          4. 144
+        answer: "88"
+        comment: Между 55 и 144 стоит 89.
+        false_at: 3
+        solver: samozvanets-400.py
+      - price: 500
+        text: |
+          Суммы вида 1 + 2 + 3 + … :
+          1. 45
+          2. 56
+          3. 66
+          4. 78
+        answer: "56"
+        comment: Настоящая — 55, сумма от 1 до 10.
+        false_at: 2
+        solver: samozvanets-500.py
+
+  - name: Число врёт один раз
+    mechanic: 14
+    comment: Пять признаков целого числа, один ложный. Назовите число; кто назовёт и ложный признак — молодец вдвойне.
+    questions:
+      - price: 100
+        text: |
+          Число от 1 до 99.
+          1. Чётное
+          2. Квадрат целого
+          3. Простое
+          4. Сумма цифр — десять
+          5. Больше пятидесяти
+        answer: "64"
+        showman: Ложный признак — третий.
+        false_at: 3
+        solver: vret-100.py
+      - price: 200
+        text: |
+          Число от 1 до 99.
+          1. Чётное
+          2. Простое
+          3. Число Фибоначчи
+          4. Сумма цифр — четыре
+          5. Больше десяти
+        answer: "13"
+        showman: Ложный признак — первый.
+        false_at: 1
+        solver: vret-200.py
+      - price: 300
+        type: noRisk
+        text: |
+          Число от 100 до 999.
+          1. Квадрат целого
+          2. Читается одинаково в обе стороны
+          3. Меньше двухсот
+          4. Простое
+          5. Сумма цифр — четыре
+        answer: "121"
+        showman: Ложный признак — четвёртый.
+        false_at: 4
+        solver: vret-300.py
+      - price: 400
+        text: |
+          Число от 100 до 999.
+          1. Квадрат целого
+          2. Простое
+          3. Число Фибоначчи
+          4. Сумма цифр — девять
+          5. Делится на шестнадцать
+        answer: "144"
+        showman: Ложный признак — второй.
+        false_at: 2
+        solver: vret-400.py
+      - price: 500
+        text: |
+          Число от 100 до 999.
+          1. Куб целого
+          2. Читается одинаково в обе стороны
+          3. Делится на семь
+          4. Сумма цифр — десять
+          5. Квадрат целого
+        answer: "343"
+        showman: Ложный признак — пятый.
+        false_at: 5
+        solver: vret-500.py
+
+  - name: Сначала посчитай
+    mechanic: 5
+    questions:
+      - price: 100
+        text: |
+          На столе 21 спичка. Двое по очереди берут от одной до трёх, выигрывает взявший последнюю.
+          Кто победит при верной игре и каким будет его начальный ход?
+        answer: Начинающий, берёт одну
+        accept:                       # ответ с запятой — только так: в [скобках] запятая его разрежет
+          - Первый, берёт одну
+        wrong: [Второй]
+        comment: Дальше он каждый раз оставляет сопернику число, кратное четырём.
+        solver: spichki.py
+      - price: 200
+        text: Перемножили все целые от 1 до 100. Сколько нулей стоит в конце?
+        answer: "24"
+        solver: nuli.py
+      - price: 300
+        type: forAll
+        text: Сколько секунд в неделе? Калькулятор — нельзя, промах до пятидесяти тысяч — можно.
+        answer: "604800"
+        answer_type: number           # игра сверяет только целые числа
+        deviation: 50000              # допуск в обе стороны
+        duration: 30                  # секунд на ответ
+        solver: sekundy.py
+      - price: 400
+        text: Сколько раз в 2026 году пятница попала на тринадцатое число?
+        answer: "3"
+        accept: [Трижды, Три раза]
+        comment: Февраль, март и ноябрь.
+        solver: pyatnitsy.py
+      - price: 500
+        type: stake
+        text: Монету бросают, пока орёл не выпадет дважды подряд. Сколько бросков уйдёт в среднем?
+        answer: "6"
+        solver: oryol.py
+
+  - name: Читай по краю
+    mechanic: 29
+    comment: Смысл текста — не путь к ответу. Смотрите, как он устроен.
+    questions:
+      - price: 100
+        text: |
+          Лунный свет никуда не торопится,
+          а стулья давно договорились о мире.
+          Месяц молчал, как счёт за воду.
+          Потом остыло всё, кроме вопроса,
+          а вопрос никто не заказывал.
+        answer: Лампа
+        structure: {unit: lines, take: first_letters, gives: ЛАМПА}
+      - price: 200
+        text: >-
+          Каждый забор помнит своего маляра. Он молчит об этом уже третий вторник. Молчание у заборов
+          считается ремеслом. Ещё немного — и ему дадут разряд. Тогда маляр придёт с тортом. А торт окажется зелёным.
+        answer: Комета
+        structure: {unit: sentences, take: first_letters, gives: КОМЕТА}
+      - price: 300
+        text: Мимо аллеи ямщик катил.
+        answer: Маяк
+        structure: {unit: words, take: first_letters, gives: МАЯК}
+      - price: 400
+        text: |
+          Гладкая тишина легла на буфет. Буфет не возражал.
+
+          Рюмки стояли по росту и делали вид, что это парад.
+
+          Однажды ложка заговорила. Её попросили не начинать.
+
+          Занавеска всё видела, но давно на пенсии.
+
+          А чайник вышел покурить и не вернулся.
+        answer: Гроза
+        structure: {unit: paragraphs, take: first_letters, gives: ГРОЗА}
+      - price: 500
+        text: |
+          Ждать никто не любит, особенно трамваи.
+          У каждого трамвая своя правда и свой звонок.
+          Моря в этом городе нет, зато есть депо.
+          Погоды тоже не обещали.
+        answer: Ждать у моря погоды
+        structure: {unit: lines, take: first_words, gives: ждать у моря погоды}
+        allow: {leak: ответ собирается из слов на краю строк — в этом и загадка}
+
+  - name: Смотри и считай
+    mechanic: 0
+    questions:
+      - price: 100
+        text: Сколько всего квадратов на картинке?
+        image: setka.png              # файл из media/; рядом с текстом виден вместе с ним
+        answer: "14"
+        comment: Девять маленьких, четыре средних и один большой.
+        solver: setka.py
+      - price: 200
+        image: zvezda.png
+        say: Сколько здесь треугольников? Считаем и большие, и маленькие.   # устный текст ведущего
+        answer: "10"
+        solver: zvezda.py
+      - price: 300
+        content:                      # когда важен порядок кусков, вместо text/image/say — список
+          - say: Внимание на циферблат.
+          - image: chasy.png
+            duration: "00:00:10"
+          - text: Сколько градусов между стрелками ровно в это время?
+        answer: "10"
+        comment: "На часах 4:20: часовая стрелка успела уйти от четвёрки на треть деления."
+        solver: chasy.py
+      - price: 400
+        text: Соседние участки нельзя красить одинаково. Сколько красок хватит на эту карту?
+        image: karta.png
+        options: {A: Две, B: Три, C: Четыре, D: Пять}
+        answer: C                     # буква варианта
+        solver: karta.py
+      - price: 500
+        text: Конь стоит в углу пустой шахматной доски. За сколько ходов, самое меньшее, он попадёт в соседний угол?
+        answer: "5"
+        answer_content:               # что показать вместе с ответом
+          - image: kon.png
+        solver: kon.py
+
+  - name: Что внутри у самой игры
+    mechanic: 0
+    comment: Вопросы про программу, в которой мы сейчас сидим.
+    questions:
+      - price: 100
+        text: Такой вопрос достаётся тому, кто готов рискнуть самой большой суммой. Как этот тип называется?
+        answer: Вопрос со ставкой
+        accept: [Ставка, Аукцион]
+        sources: ["https://github.com/VladimirKhil/SI/blob/master/src/Common/SIPackages/Core/QuestionTypes.cs"]
+        checked: 2026-12-30           # день, когда источник открывали и сверяли
+      - price: 200
+        text: Угадал — получаешь двойную цену, промахнулся — не теряешь ничего. Как этот тип называется?
+        answer: Вопрос без риска
+        accept: [Без риска]
+        sources: ["https://github.com/VladimirKhil/SI/blob/master/test/SIGame/SIGame.Tests/SIGameTestNew.siq"]
+        checked: 2026-12-30
+      - price: 300
+        text: В старых пакетах этот тип назывался в коде Cat и BagCat. Как его зовут теперь?
+        answer: Вопрос с секретом
+        accept: [Секрет, Secret]
+        comment: Тот самый кот в мешке.
+        sources: ["https://github.com/VladimirKhil/SI/blob/master/src/Common/SIPackages/Core/QuestionTypes.cs"]
+        checked: 2026-12-30
+      - price: 400
+        text: Сколько знаков библиотека игры по умолчанию оставляет в одном куске вопроса, когда режет длинное?
+        answer: "1500"
+        answer_type: number
+        deviation: 100
+        sources: ["https://github.com/VladimirKhil/SI/blob/master/src/Common/SIPackages/Models/PackageLimits.cs"]
+        checked: 2026-12-30
+      - price: 500
+        text: В финале игроки по очереди вычёркивают темы. А что сделает программа, если тема всего одна?
+        answer: Сразу её сыграет
+        accept: [Начнёт без вычёркивания]
+        sources: ["https://github.com/VladimirKhil/SI/blob/master/src/Common/SIEngine/QuestionSelectionStrategies/RemoveOtherThemesStrategy.cs"]
+        checked: 2026-12-30

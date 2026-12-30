@@ -1,0 +1,11 @@
+name: Финал
+type: final                           # цена 0; одной темы достаточно — программа сыграет её сразу
+themes:
+  - name: Под обложкой
+    questions:
+      - price: 0
+        text: Файл пакета для этой игры — переодетый архив. Какого формата?
+        answer: ZIP
+        accept: [Зип]
+        sources: ["https://github.com/VladimirKhil/SI/blob/master/src/Common/SIPackages/Containers/ZipSIPackageContainer.cs"]
+        checked: 2026-12-30
