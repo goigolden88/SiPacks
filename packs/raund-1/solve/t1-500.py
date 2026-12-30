@@ -31,4 +31,4 @@ for t, p in chance.items():
     print(t, p)
 best = [t for t, p in chance.items() if p == F(7, 8)]
 assert len(best) == 1 and max(chance.values()) == F(7, 8)
-print(best[0])
+print(*({"О": "орёл", "Р": "решка"}[c] for c in best[0]))
