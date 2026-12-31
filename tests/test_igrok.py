@@ -48,6 +48,13 @@ def test_outcome(fields, given, want):
     assert sverka.outcome(fields, given) == want
 
 
+def test_outcome_ignores_note_in_brackets():
+    q = {"answer": "Дуб"}
+    assert sverka.outcome(q, "Дуб (по листьям)") == "верно"
+    assert sverka.outcome(q, "Ясень (или дуб)") == "мимо"
+    assert sverka.outcome(q, "(дуб)") == "верно"
+
+
 def test_report_hides_answers_and_compares_with_goal(whole, tmp_path, capsys):
     pack = siq.load(whole.dir)
     answers = {t: [q["answer"] for q in theme["questions"]] for t, theme in enumerate(pack.rounds[1].data["themes"], 1)}

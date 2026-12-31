@@ -24,7 +24,8 @@ CLOSE = 0.8
 
 def outcome(q, given):
     """верно / почти / мимо / пусто."""
-    given = siq.normalize(given)
+    # Модель дописывает пояснение в скобках — «ответ (почему)»; за столом его бы не сказали
+    given = siq.normalize(re.sub(r"(?<=\S)\s*\([^()]*\)\s*$", "", str(given or "")))
     if not given:
         return "пусто"
     right = [siq.normalize(a) for a in [*siq.spoken_answers(q), *([q["answer"]] if "options" in q else [])]]
