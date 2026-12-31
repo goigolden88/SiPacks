@@ -6,6 +6,7 @@ import check
 import pytest
 import siq
 from conftest import ROOT
+from lxml import etree
 
 
 def one(errors, *parts):
@@ -94,11 +95,105 @@ def test_final_goes_last(pack):
 @pytest.mark.parametrize("theme,number,fields,count", [(3, 5, {"type": "simple"}, 3), (6, 1, {"type": "stake"}, 5)])
 def test_special_count(pack, theme, number, fields, count):
     pack.question(theme, number, **fields)
-    if count == 3:  # 3 и 4 — оба хорошо, 2 — уже нет
-        assert pack.errors() == []
-        pack.question(2, 3, type="simple")
-        count = 2
-    one(pack.errors(), f"особых вопросов {count}, а нужно 3–4")
+    one(pack.errors(), f"особых вопросов {count}, а нужно 4")
+
+
+@pytest.mark.parametrize("number,want", [(2, 5), (3, 6)])
+def test_special_count_grows_with_round(whole, number, want):
+    assert whole.errors() == []
+    whole.question(6, 5, f"r0{number}/t6.yaml", type="stake")
+    one(whole.errors(), f"r0{number}", f"особых вопросов {want + 1}, а нужно {want}")
+    whole.question(6, 5, f"r0{number}/t6.yaml", type="simple")
+    whole.question(1, 1, f"r0{number}/t1.yaml", type="simple")
+    one(whole.errors(), f"r0{number}", f"особых вопросов {want - 1}, а нужно {want}")
+
+
+# --- пак из трёх раундов и финала, раунд — папка ---
+
+def test_whole_pack(whole):
+    """Три раунда по тридцать вопросов и финал: чисто, порядок и цены на месте."""
+    pack = siq.load(whole.dir)
+    assert whole.errors() == []
+    assert [len(r.data["themes"]) for r in pack.rounds] == [6, 6, 6, 1]
+    root = etree.fromstring(siq.to_xml(pack))
+    rounds = root.findall(".//{*}round")
+    assert [r.get("name") for r in rounds] == ["Раунд 1", "Раунд 2", "Раунд 3", "Финал"]
+    assert [[int(q.get("price")) for q in r.find(".//{*}theme").iter("{*}question")] for r in rounds] == [
+        [100, 200, 300, 400, 500], [200, 400, 600, 800, 1000], [300, 600, 900, 1200, 1500], [0]]
+
+
+def test_price_follows_round_number(whole):
+    """Второго раунда ещё нет — третий всё равно стоит втрое."""
+    for path in (whole.dir / "r02").glob("t*.yaml"):
+        path.unlink()
+    assert whole.errors() == []
+    report = check.check_pack(whole.dir, [])
+    assert any("r02: тем ещё нет" in n for n in report.notes)
+    assert any("обычных раундов 2 из 3" in n for n in report.notes)
+    whole.question(4, 5, "r03/t4.yaml", price="1000")
+    one(whole.errors(), "r03/t4.yaml, «Тема 3-4»", "цены [300, 600, 900, 1200, 1000]", "нужны [300, 600, 900, 1200, 1500]")
+
+
+def test_extra_round(whole):
+    whole.edit(lambda d: d.update(rounds="2"), "pack.yaml")
+    one(whole.errors(), "обычных раундов 3, а в pack.yaml rounds: 2")
+
+
+def test_round_folder_rules(whole):
+    (whole.dir / "r01" / "tema.yaml").write_text("name: x", encoding="utf-8")
+    one(whole.errors(), "r01/tema.yaml", "темы называй t1.yaml")
+    (whole.dir / "r01" / "tema.yaml").rename(whole.dir / "r01.yaml")
+    one(whole.errors(), "раунд записан дважды")
+    (whole.dir / "r01.yaml").unlink()
+    (whole.dir / "r01" / "round.yaml").unlink()
+    one(whole.errors(), "r01/round.yaml", "файла нет")
+
+
+def test_solver_lives_in_round_folder(whole):
+    whole.question(1, 1, "r02/t1.yaml", solver="t1-200.py")
+    one(whole.errors(), "r02/t1.yaml", "нет файла solve/t1-200.py")
+    (whole.dir / "r02" / "solve").mkdir()
+    (whole.dir / "r02" / "solve" / "t1-200.py").write_text("print('другое')", encoding="utf-8")
+    one(whole.errors(), "r02/t1.yaml", "даёт «другое»")
+
+
+def test_one_theme_ignores_neighbours(whole):
+    """Соседняя тема недописана и не читается, особых не хватает — автору видны только свои ошибки."""
+    (whole.dir / "r02" / "t5.yaml").write_text("name: [", encoding="utf-8")
+    whole.question(1, 1, "r02/t1.yaml", type="simple")
+    assert whole.errors()  # пак целиком не собрать
+    report = check.check_pack(whole.dir, [], "r02/t3")
+    assert report.errors == [] and any("r02/t5.yaml" in n for n in report.notes)
+    whole.question(3, 2, "r02/t3.yaml", drop=["sources"])
+    one(check.check_pack(whole.dir, [], "r02/t3").errors, "r02/t3.yaml", "нет источника")
+    whole.question(3, 2, "r02/t3.yaml", sources=["книга"], content=[{"text": "Что?", "duration": "десять"}], drop=["text"])
+    one(check.check_pack(whole.dir, [], "r02/t3").errors, "r02/t3.yaml", "siq_5.xsd")
+    one(check.check_pack(whole.dir, [], "r02/t9").errors, "r02/t9.yaml", "такой темы нет")
+
+
+@pytest.mark.parametrize("mine", ["r01/t2", "r03/t2"])
+def test_one_theme_sees_repeat_in_other_round(whole, mine):
+    """Повтор ответа видят оба автора — и тот, чья тема раньше."""
+    answer = siq.load(whole.dir).rounds[0].data["themes"][1]["questions"][0]["answer"]
+    whole.question(2, 3, "r03/t2.yaml", answer=answer)
+    one(check.check_pack(whole.dir, [], mine).errors, "уже есть в этом паке")
+
+
+# --- финал не подсказан раундом ---
+
+@pytest.mark.parametrize("fields", [{"text": "Кого боится бегемота сосед?"}, {"comment": "Рядом жили бегемоты."}, {"showman": "«Бегемот» — нет."},
+                                    {"wrong": ["Бегемот"]}, {"answer_content": [{"text": "Не бегемот!"}]}])
+def test_final_hint(whole, fields):
+    whole.question(2, 3, "r01/t2.yaml", **fields)
+    one(whole.errors(), "r01/t2.yaml", "300", "встречается ответ финала")
+    assert "егемот" not in whole.errors()[0]  # человек играет сам: ответ не печатать
+    whole.question(2, 3, "r01/t2.yaml", allow={"final": "нарочно, для проверки"})
+    assert whole.errors() == []
+
+
+def test_final_hint_in_theme(whole):
+    whole.edit(lambda d: d.update(comment="Про бегемота"), "r02/t6.yaml")
+    one(whole.errors(), "r02/t6.yaml", "встречается ответ финала")
 
 
 # --- заполнено ли ---

@@ -1,0 +1,150 @@
+name: ГОСТ в дом
+mechanic: 15
+comment: "Жизнь человека по государственным стандартам. В каждом списке восемь пунктов: на шесть в России есть или был ГОСТ, на два — нет. Настоящие порой звучат как шутка. Ответ — двузначное число: номера обоих лишних пунктов, сначала меньший. Для 1 и 2 это было бы 12."
+questions:
+  - price: 100
+    text: |
+      Человеку три года, а у государства на него уже папка. Шесть стандартов в ней настоящие, два подложили.
+      Какие? Впишите их номера одним числом, меньший впереди.
+      1. Соски детские. Технические условия
+      2. Горки зимние. Требования безопасности
+      3. Пюре овощное для детского питания
+      4. Сказка на ночь. Общие требования
+      5. Подгузники детские. Общие технические условия
+      6. Уход и присмотр за детьми. Общие требования
+      7. Поцелуй в ушибленное место. Порядок применения
+      8. Карусели для детских площадок
+    duration: 60
+    answer: "47"
+    answer_type: number
+    deviation: "0"
+    comment: "Сказка и поцелуй — дело семейное: ни продать, ни проверить. Уход и присмотр — настоящий: это услуга нянь, ГОСТ Р 57597-2017."
+    showman: "Лишние — пункты 4 и 7. Засчитать и «74», и «4 и 7» — важны оба номера, а не порядок и запись."
+    false_at: [4, 7]
+    checked: 2026-12-30
+    sources:
+      - "1. ГОСТ 34870-2022, прежде ГОСТ Р 51068-97: https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/13/gost_34870-2022_mezhgosudarstvennyy_standart_soski_detskie.html ; https://base.garant.ru/5921769/"
+      - "2. ГОСТ Р 56987-2016: https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/14/gost_r_56987-2016_natsionalnyy_standart_rossiyskoy.html ; https://gimnazia-27.gosuslugi.ru/netcat_files/userfiles/Profilaktika/Gorki.pdf"
+      - "3. ГОСТ Р 702.1.035-2024 и ГОСТ 32217-2013: https://cn.gostinfo.ru/catalog/Details/?id=7530520 ; https://meganorm.ru/Index/56/56065.htm (по выдаче поиска)"
+      - "4. Выдумка, поиск 30.12.2026: «ГОСТ \"Сказка на ночь\" общие требования национальный стандарт» — нет; ближайшее — ГОСТ Р 70996-2023, детские развлечения"
+      - "5. ГОСТ Р 52557-2020: https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/11/gost_r_52557-2020_natsionalnyy_standart_rossiyskoy.html ; https://regulation.eaeunion.org/upload/iblock/2fa/s83hb2t7wc3hg6oz9sezd6o6h7l5npfi/pd_09092021_att.pdf"
+      - "6. ГОСТ Р 57597-2017 и ГОСТ Р 71249-2024: https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/13/gost_r_57597-2017_natsionalnyy_standart_rossiyskoy.html ; https://mel.fm/novosti/5890347-rosstandart-prinyal-pervy-v-strane-gost-dlya-nyan-i-beybisitterov"
+      - "7. Выдумка, поиск 30.12.2026: «ГОСТ \"поцелуй\" ушибленное место порядок применения стандарт» — нет; одни инструкции по первой помощи"
+      - "8. ГОСТ 34614.5-2024, прежде ГОСТ Р 52300-2013: https://cn.gostinfo.ru/catalog/Details/?id=7582807 ; https://base.garant.ru/70696904/"
+  - price: 200
+    text: |
+      Первое сентября: гладиолусы, линейка, ГОСТы. Шесть законных, а два пункта кто-то пронёс под партой.
+      Найдите контрабанду. Ответ — два номера слитно, по возрастанию.
+      1. Тетради школьные. Технические условия
+      2. Шпаргалки ученические
+      3. Доски классные
+      4. Сокращение слов. Общие требования и правила
+      5. Ранцы и портфели ученические
+      6. Прозвища одноклассников. Термины и определения
+      7. Стулья ученические
+      8. Карандаши. Общие технические условия
+    duration: 60
+    answer: "26"
+    answer_type: number
+    deviation: "0"
+    comment: "Шпаргалка запрещена целиком: стандартную не продашь и не проверишь. Словари терминов пишут для дела, а не для дразнилок. Сокращение слов — настоящий: ГОСТ Р 7.0.12-2011, для библиотек и списков литературы."
+    showman: "Лишние — пункты 2 и 6. Засчитать и «62», и «2 и 6» — важны оба номера, а не порядок и запись."
+    false_at: [2, 6]
+    checked: 2026-12-30
+    sources:
+      - "1. ГОСТ 12063-89 (отменён в 2023): https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/26/gost_12063-89_gosudarstvennyy_standart_soyuza_ssr_tetradi.html ; https://mel.fm/novosti/4573982-rosstandart-vpervyye-za-35-let-prinyali-novy-gost-na-tetradi"
+      - "2. Выдумка, поиск 30.12.2026: «ГОСТ шпаргалки размеры национальный стандарт», «первоапрельский ГОСТ шпаргалка технические условия» — нет; ближайшее — стандарты на тетради и форматы бумаги"
+      - "3. ГОСТ 20064-2024, прежде ГОСТ 20064-86: https://files.stroyinf.ru/Index/83/83722.htm ; https://www.armstandard.am/en/standart/22289"
+      - "4. ГОСТ Р 7.0.12-2011, прежде ГОСТ 7.12-93: https://meganorm.ru/Index/51/51829.htm ; https://library.nstu.ru/files/new/2019/11/gost7_0_12-2011.pdf"
+      - "5. ГОСТ 35096-2024: https://garant.ru/news/2221255 ; https://www.bfm.ru/news/580060"
+      - "6. Выдумка, поиск 30.12.2026: «ГОСТ прозвища термины и определения национальный стандарт» — нет; только словари других областей"
+      - "7. ГОСТ 11016-2024, прежде ГОСТ 11016-93: https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/20/gost_11016-93_iso_5970-79_mezhgosudarstvennyy_standart.html ; https://prg.kz/m/amp/document/30191928"
+      - "8. ГОСТ 35297-2025: https://habr.com/ru/articles/1008260 ; https://garant.ru/news/2221255"
+  - price: 300
+    text: |
+      Взрослый человек пришёл домой, разулся — вот она, свобода. Стандарты уже ждут на кухне, но двух из списка нет и не было.
+      Каких? Два номера подряд, без пробела, начиная с меньшего.
+      1. Обувь домашняя и дорожная. Общие технические условия
+      2. Фигуры мужчин типовые. Классификация
+      3. Чай. Приготовление настоя
+      4. Бумага туалетная
+      5. Ключи квартирные. Единый рисунок бородки
+      6. Устойчивость окраски ткани к поту
+      7. Самовары электрические
+      8. Очерёдность мытья посуды в семье
+    duration: 60
+    answer: "58"
+    answer_type: number
+    deviation: "0"
+    comment: "Стандарт делает вещи одинаковыми, а с единым ключом сосед войдёт как к себе. Стандарт есть на замки: ГОСТ 5089-2011. Посуда — дело семейное. Чай заваривают дегустаторы: ГОСТ ISO 3103-2013; фигуры разложены для швейных фабрик: ГОСТ 31399-2009."
+    showman: "Лишние — пункты 5 и 8. Засчитать и «85», и «5 и 8» — важны оба номера, а не порядок и запись. Знатоку на «ключи есть в ГОСТе на замки»: размеры — да, единой бородки на все квартиры — нет."
+    false_at: [5, 8]
+    checked: 2026-12-30
+    sources:
+      - "1. ГОСТ 1135-2005: https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/21/gost_1135-2005_mezhgosudarstvennyy_standart_obuv_domashnyaya.html ; https://dnaop.com/html/63076/doc-%D0%93%D0%9E%D0%A1%D0%A2_1135-2005"
+      - "2. ГОСТ 31399-2009: https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/21/gost_31399-2009_mezhgosudarstvennyy_standart_klassifikatsiya.html ; https://irbis.amursu.ru/DigitalLibrary/AmurSU_Edition/11504.pdf"
+      - "3. ГОСТ ISO 3103-2013: https://prg.kz/m/amp/document/33410680/ ; https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/19/gost_32572-2013_mezhgosudarstvennyy_standart_chay.html"
+      - "4. ГОСТ Р 52354-2025, прежде ГОСТ Р 52354-2005: https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/14/gost_r_52354-2005_natsionalnyy_standart_rossiyskoy.html ; https://pnz.ru/laws/s-1-iyunya-vstupaet-v-silu-novyj-gost-na-tualetnuyu-bumagu-kak-izmenitsya-shirina-rulonov/"
+      - "5. Выдумка, поиск 30.12.2026: «ГОСТ ключи от квартирных замков бородка профиль ключа единый», «ГОСТ 5089 замки ключи повторяемость» — нет; есть ГОСТ 5089-2011 на замки, единого ключа в нём не нашлось: https://meganorm.ru/Data2/1/4293786/4293786530.htm ; https://dnaop.com/html/64268_3.html"
+      - "6. ГОСТ 9733.6-83: https://docs.cntd.ru/document/1200018522 ; https://www.roskachestvo.gov.ru/upload/iblock/38a/hicv98vmbj6a14xbyfn7u5gcglosv0z7/Otchet-TT_2024.4-_1_.pdf"
+      - "7. ГОСТ 7400-81: https://ru.wikipedia.org/wiki/Электрочайник ; https://dnaop.com/html/68884/doc-%D0%93%D0%9E%D0%A1%D0%A2_7400-81"
+      - "8. Выдумка, поиск 30.12.2026: «ГОСТ мытьё посуды вручную домашние условия порядок национальный стандарт» — нет; есть ГОСТ 33779-2016 на моющее средство"
+  - price: 400
+    text: |
+      Новый год: все расслабились, один Росстандарт на посту. Но и он успел только к шести пунктам из восьми.
+      На какие два пункта ГОСТа нет? Напишите двузначное число: номера от меньшего к большему.
+      1. Хурма свежая. Технические условия
+      2. Изделия пиротехнические. Общие требования безопасности
+      3. Тосты застольные. Общие требования
+      4. Игрушки ёлочные
+      5. Карты винные. Рекомендации по содержанию
+      6. Услуги бань и душевых
+      7. Гирлянды световые
+      8. Горки тюбинговые
+    duration: 60
+    answer: "34"
+    answer_type: number
+    deviation: "0"
+    comment: "Глава Росстандарта объяснял: на ёлочные игрушки стандарта нет: предложений его написать не поступало. А на гирлянды есть — там ток. Тост говорят даром, проверять некому. Винные карты — настоящий: ГОСТ Р 71775-2024, с апреля 2025 года."
+    showman: "Лишние — пункты 3 и 4. Засчитать и «43», и «3 и 4» — важны оба номера, а не порядок и запись."
+    false_at: [3, 4]
+    checked: 2026-12-30
+    sources:
+      - "1. ГОСТ 35037-2023: https://www.rbc.ru/wine/news/69afcc8b9a7947876d9d68b7 ; https://life.ru/p/1853673"
+      - "2. ГОСТ 33732-2016: https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/13/gost_33732-2016_mezhgosudarstvennyy_standart_izdeliya.html ; https://cn.gostinfo.ru/catalog/Details/?id=6636711"
+      - "3. Выдумка, поиск 30.12.2026: «ГОСТ застольный тост продолжительность национальный стандарт Росстандарт» — нет; только винные карты и блюда общепита"
+      - "4. Стандарта нет, поиск 30.12.2026: «ГОСТ украшения ёлочные», «ОСТ, РСТ РСФСР ёлочные игрушки», «советский ГОСТ ёлочные игрушки» — только гирлянды; глава Росстандарта говорит то же: https://finance.mail.ru/article/rosstandart-ne-poluchal-predlozhenij-po-razrabotke-gostov-na-elochnye-igrushki-69193870/"
+      - "5. ГОСТ Р 71775-2024: https://rbc.ru/wine/news/67406fc59a7947705fa49e2c ; https://secrets.tbank.ru/novosti/gost-vinnie-karty/"
+      - "6. ГОСТ 32670-2014, прежде ГОСТ Р 52493-2005: https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/14/gost_32670-2014_mezhgosudarstvennyy_standart_uslugi_bytovye.html ; https://cn.gostinfo.ru/catalog/Details/?id=4159325"
+      - "7. ГОСТ Р 50655-94 и ГОСТ 30337-95, приложение А — ёлочные; взамен ГОСТ IEC 60598-2-20-2012: https://meganorm.ru/Data1/31/31734/index.htm ; https://dnaop.com/html/76416/doc-%D0%93%D0%9E%D0%A1%D0%A2_30337-95"
+      - "8. ГОСТ Р 72482-2025: https://www.rbc.ru/life/news/6953743a9a79472a7d04d6e5 ; https://xn--90aivcdt6dxbc.xn--p1ai/articles/news/v-rossii-vveli-edinye-trebovaniya-bezopasnosti-dlya-tyubingovykh-gorok/"
+  - price: 500
+    text: |
+      На пенсии человек наконец свободен от бумаг. Бумаги от него — нет, и дольше, чем он думает. Но своего ГОСТа у двух пунктов нет и не было.
+      У каких? Слитно оба номера, первым — меньший.
+      1. Оформление завещания
+      2. Аппараты слуховые. Методы испытаний
+      3. Трости опорные
+      4. Управление претензиями. Руководящие указания
+      5. Услуги крематориев. Общие технические условия
+      6. Почерк врача в рецептах
+      7. Социальные услуги пожилым
+      8. Установка намогильных сооружений
+    duration: 60
+    answer: "16"
+    answer_type: number
+    deviation: "0"
+    comment: "Тут важно, кто главный. Завещанием ведает закон: статьи 1124–1125 Гражданского кодекса. Рецептами — Минздрав, приказ 1094н. Есть ГОСТ на электронные рецепты, но в них почерка не бывает. Претензии — настоящий: ГОСТ Р ИСО 10002-2020, как организации отвечать на жалобы."
+    showman: "Лишние — пункты 1 и 6. Засчитать и «61», и «1 и 6» — важны оба номера, а не порядок и запись."
+    false_at: [1, 6]
+    checked: 2026-12-30
+    sources:
+      - "1. Выдумка, поиск 30.12.2026: «ГОСТ завещание требования к оформлению национальный стандарт» — нет; ГОСТ Р 7.0.97 только о служебных документах"
+      - "2. ГОСТ Р 51024-2012: https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/18/gost_r_51024-2012_natsionalnyy_standart_rossiyskoy.html ; https://tiflocentre.ru/documents/gost-r-51024-2022.php"
+      - "3. ГОСТ Р 58281-2022 и ГОСТ Р 57764-2021: https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/9/gost_r_58281-2022_natsionalnyy_standart_rossiyskoy.html ; https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/9/gost_r_57764-2021_natsionalnyy_standart_rossiyskoy.html (по выдаче поиска)"
+      - "4. ГОСТ Р ИСО 10002-2020, прежде ГОСТ Р ИСО 10002-2007: https://meganorm.ru/Data2/1/4293719/4293719383.htm ; https://www.iso.org/ru/standard/10002 ; https://www.normacs.info/discussions/6154"
+      - "5. ГОСТ Р 53999-2010: https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/19/gost_r_53999-2010_natsionalnyy_standart_rossiyskoy.html ; https://rulaws.ru/acts/Pismo-Rosstandarta-ot-08.12.2017-N-20602-OM_03/"
+      - "6. Выдумка, поиск 30.12.2026: «ГОСТ почерк врача рецепты требования к почерку», «рецепт неразборчивый почерк какой документ», handwriting prescription ISO BS DIN — нет; ближайшее — ГОСТ Р ИСО 17523-2019, электронные рецепты: https://cn.gostinfo.ru/catalog/Details/?id=6471600"
+      - "6. Правила рецептов — приказ Минздрава от 24.11.2021 № 1094н: https://legalacts.ru/doc/prikaz-minzdrava-rossii-ot-24112021-n-1094n-ob-utverzhdenii/"
+      - "7. ГОСТ Р 53058-2013, с 01.10.2026 — новая редакция: https://docs.cntd.ru/document/1200107240 ; https://pravo.ppt.ru/prikaz/rosstandart/n-160-st-328465"
+      - "8. ГОСТ Р 59404-2021: https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/1/gost_r_59404-2021_natsionalnyy_standart_rossiyskoy.html ; https://www.normacs.info/projects/7137"

@@ -1,7 +1,11 @@
 """Общее для build, check и read: формат карточек, сборка content.xml, ключи ответов.
 
-Пак — папка: pack.yaml (о паке), r01.yaml, r02.yaml… (раунды по порядку имён), media/ (файлы),
-solve/ (переборы для задач). Все поля карточки перечислены в QUESTION ниже; образец — packs/proba.
+Пак — папка: pack.yaml (о паке), раунды по порядку имён, media/ (файлы), solve/ (переборы для задач).
+Раунд — одно из двух:
+  r01.yaml          весь раунд одним файлом (образец — packs/proba, переборы — в solve/ пака);
+  r01/              round.yaml (о раунде) и темы t1.yaml, t2.yaml… — чтобы темы писали параллельно, каждый в свой файл;
+                    переборы — в r01/solve/. Пока тем нет, раунд пропускается.
+Номер раунда — из имени: от него зависят цены и число особых. Все поля карточки — в QUESTION ниже.
 """
 import csv
 import difflib
@@ -31,7 +35,7 @@ ANSWER_TYPES = ["text", "number", "point", "select", "client"]
 
 INFO = {"authors": list, "sources": list, "comment": str, "showman": str}
 PACK = {"name": str, "id": str, "date": str, "language": str, "difficulty": int, "publisher": str,
-        "restriction": str, "contact": str, "logo": str, "tags": list, "imported": str, **INFO}
+        "restriction": str, "contact": str, "logo": str, "tags": list, "imported": str, "rounds": int, **INFO}
 ROUND = {"name": str, "type": str, "price_step": int, "themes": list, **INFO}
 THEME = {"name": str, "mechanic": int, "questions": list, **INFO}
 QUESTION = {
@@ -138,6 +142,9 @@ def _one_of(value, allowed, where, key):
 class Round:
     file: str
     data: dict
+    number: int
+    dir: Path  # здесь лежит solve/ раунда
+    theme_files: list = field(default_factory=list)  # пусто, если раунд — один файл
 
 
 @dataclass
@@ -146,6 +153,7 @@ class Pack:
     shown: str
     meta: dict
     rounds: list = field(default_factory=list)
+    skipped: list = field(default_factory=list)  # чего ещё нет или что не прочиталось — строками для человека
 
     def questions(self):
         """Все вопросы: (раунд, тема, вопрос, место для сообщения)."""
@@ -156,11 +164,13 @@ class Pack:
 
 
 def place(rnd, t, theme, question=None):
-    where = f"{rnd.file}, тема {t} «{theme.get('name', '')}»"
+    name = f"«{theme.get('name', '')}»"
+    where = f"{rnd.theme_files[t - 1]}, {name}" if rnd.theme_files else f"{rnd.file}, тема {t} {name}"
     return where if question is None else f"{where}, {question.get('price', '?')}"
 
 
-def load(directory):
+def load(directory, only=None):
+    """only — «r02/t3»: пишется одна тема, соседние файлы могут быть недописаны; нечитаемый сосед — в skipped."""
     directory = Path(directory)
     shown = directory.as_posix()
     if not (directory / "pack.yaml").is_file():
@@ -171,16 +181,57 @@ def load(directory):
     if "name" not in meta:
         raise PackError(f"{where}: нет названия пака: добавь name")
     pack = Pack(directory, shown, meta)
-    known = sorted(p.name for p in directory.glob("*.y*ml"))
+    known = sorted([p.name for p in directory.glob("*.y*ml")] +
+                   [p.name for p in directory.iterdir() if p.is_dir() and list(p.glob("*.y*ml"))])
     for name in known:
         if name == "pack.yaml":
             continue
-        if not re.fullmatch(r"r\d\d\.yaml", name):
-            raise PackError(f"{shown}/{name}: лишний файл: раунды называй r01.yaml, r02.yaml…")
-        pack.rounds.append(Round(f"{shown}/{name}", _load_round(directory / name, f"{shown}/{name}")))
+        if not re.fullmatch(r"r\d\d(\.yaml)?", name):
+            raise PackError(f"{shown}/{name}: лишний файл: раунды называй r01.yaml или папкой r01/, дальше r02…")
+        if f"{name}.yaml" in known:
+            raise PackError(f"{shown}/{name}: раунд записан дважды, папкой и файлом: оставь одно")
+        where, number = f"{shown}/{name}", int(name[1:3])
+        if name.endswith(".yaml"):
+            pack.rounds.append(Round(where, _load_round(directory / name, where), number, directory))
+            continue
+        rnd = _load_round_dir(pack, name, where, number, only)
+        if rnd.data["themes"]:
+            pack.rounds.append(rnd)
+        else:
+            pack.skipped.append(f"{where}: тем ещё нет, раунд пропущен")
+    if only and not any(f"{shown}/{only}.yaml" in rnd.theme_files for rnd in pack.rounds):
+        raise PackError(f"{shown}/{only}.yaml: такой темы нет: назови её как r02/t3")
     if not pack.rounds:
         raise PackError(f"{shown}: нет ни одного раунда: создай r01.yaml")
     return pack
+
+
+def _load_round_dir(pack, name, where, number, only):
+    """Раунд-папка: round.yaml без тем и по файлу на тему."""
+    directory = pack.dir / name
+    files = {p.name for p in directory.glob("*.y*ml")}
+    if "round.yaml" not in files:
+        raise PackError(f"{where}/round.yaml: файла нет: создай и впиши name")
+    themes = sorted(files - {"round.yaml"})
+    for extra in themes:
+        if not re.fullmatch(r"t[1-9]\.yaml", extra):
+            raise PackError(f"{where}/{extra}: лишний файл: темы называй t1.yaml, t2.yaml…")
+    head = _load_yaml(directory / "round.yaml", f"{where}/round.yaml")
+    if isinstance(head, dict) and "themes" in head:
+        raise PackError(f"{where}/round.yaml: темы лежат отдельными файлами: убери themes")
+    rnd = Round(f"{where}/round.yaml", _load_round(directory / "round.yaml", f"{where}/round.yaml"), number, directory)
+    for file in themes:
+        shown = f"{where}/{file}"
+        try:
+            theme = _load_theme(_load_yaml(directory / file, shown), shown)
+        except PackError as e:
+            if not only or shown == f"{pack.shown}/{only}.yaml":
+                raise
+            pack.skipped.append(f"соседняя тема пока не читается — {e}")
+            continue
+        rnd.data["themes"].append(theme)
+        rnd.theme_files.append(shown)
+    return rnd
 
 
 def _info_lists(data, where):
@@ -197,15 +248,19 @@ def _load_round(path, where):
     _one_of(data.get("type"), ROUND_TYPES, where, "type")
     themes = []
     for t, raw in enumerate(data.get("themes", []), 1):
-        theme = _shape(raw, THEME, f"{where}, тема {t}")
-        if "name" not in theme:
-            raise PackError(f"{where}, тема {t}: нет названия темы: добавь name")
-        _info_lists(theme, f"{where}, тема {t}")
-        theme["questions"] = [_load_question(q, f"{where}, тема {t} «{theme['name']}», вопрос {n}")
-                              for n, q in enumerate(theme.get("questions", []), 1)]
-        themes.append(theme)
+        themes.append(_load_theme(raw, f"{where}, тема {t}"))
     data["themes"] = themes
     return data
+
+
+def _load_theme(raw, where):
+    theme = _shape(raw, THEME, where)
+    if "name" not in theme:
+        raise PackError(f"{where}: нет названия темы: добавь name")
+    _info_lists(theme, where)
+    theme["questions"] = [_load_question(q, f"{where} «{theme['name']}», вопрос {n}")
+                          for n, q in enumerate(theme.get("questions", []), 1)]
+    return theme
 
 
 def _load_question(raw, where):
