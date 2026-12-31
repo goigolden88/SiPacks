@@ -3,11 +3,15 @@
 
   python3 tools/check.py packs/proba       один пак
   python3 tools/check.py --all             все паки, кроме старых (imported в pack.yaml)
+  python3 tools/check.py packs/pak-1 --theme r02/t3
+                                           одна тема, пока соседние пишут другие: видны только её ошибки
 
-Осознанное отступление — поле allow в вопросе: «правило: причина» (repeat, leak, false_at, solver, structure, origin).
+Осознанное отступление — поле allow в вопросе: «правило: причина» (repeat, leak, final, false_at, solver,
+structure, origin).
 Причину скрипт печатает, чтобы её увидел человек.
 """
 import argparse
+import dataclasses
 import datetime
 import functools
 import re
@@ -19,14 +23,14 @@ from pathlib import Path
 import siq
 
 THEMES, QUESTIONS = 6, 5
-SPECIAL = range(3, 5)  # особых вопросов на раунд: 3–4
+SPECIAL = {1: 4, 2: 5, 3: 6}  # особых вопросов в раунде — ровно столько (П-24); дальше третьего — как в третьем
 CONTENT_LIMIT, TEXT_LIMIT = 1500, 350  # PackageLimits библиотеки SIPackages: лишнее молча отрезается
 SOLVER_SECONDS = 20
 # Механики, где проверяемое поле обязательно: забыл поле — проверка не должна молча пройти мимо.
 REQUIRED = {1: "false_at", 14: "false_at", 5: "solver", 29: "structure"}
 FIELD_HINTS = {"false_at": "номер ложного пункта", "solver": "файл перебора из solve/",
                "structure": "unit, take, gives — что спрятано в строении текста"}
-ALLOW = ["repeat", "leak", "false_at", "solver", "structure", "origin"]
+ALLOW = ["repeat", "leak", "final", "false_at", "solver", "structure", "origin"]
 # Слова о том, что текст написала машина: в механике 29 решать не помогают, а стол раздражают.
 ORIGIN = re.compile(r"\b(?:нейросет\w*|нейронк\w*|искусственн\w+ интеллект\w*|языков\w+ модел\w+|чат-?бот\w*|chatgpt|ИИ)\b", re.I)
 
@@ -56,7 +60,7 @@ def check_schema(pack, report):
 
 def check_shape(pack, report):
     """Число тем и вопросов, цены, место финала."""
-    regular = 0
+    regular = []
     for n, rnd in enumerate(pack.rounds):
         themes = rnd.data["themes"]
         if is_final(rnd):
@@ -66,8 +70,8 @@ def check_shape(pack, report):
                 report.error(rnd.file, "в финале нет тем", "нужна хотя бы одна тема с одним вопросом")
             want = [0]
         else:
-            regular += 1
-            step = rnd.data.get("price_step", 100 * regular)
+            regular.append(rnd.number)
+            step = rnd.data.get("price_step", 100 * rnd.number)
             want = [step * i for i in range(1, QUESTIONS + 1)]
             if len(themes) != THEMES:
                 report.error(rnd.file, f"тем {len(themes)}, а нужно {THEMES}", "добавь или убери темы")
@@ -83,6 +87,12 @@ def check_shape(pack, report):
         report.error(pack.shown, "нет ни одного обычного раунда", "добавь r01.yaml")
     if not any(is_final(rnd) for rnd in pack.rounds):
         report.note(pack.shown, "финала пока нет")
+    want = pack.meta.get("rounds")
+    if want and len(regular) > want:
+        report.error(pack.shown, f"обычных раундов {len(regular)}, а в pack.yaml rounds: {want}",
+                     "убери лишний раунд или поправь rounds")
+    elif want and len(regular) < want:
+        report.note(pack.shown, f"пак ещё не полный: обычных раундов {len(regular)} из {want}")
 
 
 def check_filled(pack, report):
@@ -254,6 +264,36 @@ def check_leak(pack, report):
                              "перепиши или объясни в allow: {leak: причина}")
 
 
+def _finds(answers, visible):
+    """Какой из ответов виден в тексте: все его слова длиннее двух букв есть там в любой форме."""
+    seen = siq.normalize(visible).split()
+    for answer in answers:
+        need = [w for w in siq.normalize(re.sub(r"\([^)]*\)", " ", answer)).split() if len(w) > 2]
+        if need and all(any(_same_word(w, s) for s in seen) for w in need):
+            return answer
+    return None
+
+
+def check_final_hint(pack, report):
+    """Обычный раунд не подсказывает финал: ответа финала нет нигде — ни в вопросе, ни в ответе, ни в комментариях."""
+    answers = [a for rnd, _, q, _ in pack.questions() if is_final(rnd) for a in siq.spoken_answers(q)]
+    for rnd in pack.rounds:
+        if is_final(rnd) or not answers:
+            continue
+        for t, theme in enumerate(rnd.data["themes"], 1):
+            cards = [(siq.place(rnd, t, theme), [theme["name"], theme.get("comment", ""), theme.get("showman", "")])]
+            for q in theme["questions"]:
+                if "final" in q.get("allow", {}):
+                    continue
+                shown = [*siq.question_items(q), *q.get("answer_content", []), *(i for v in q.get("options", {}).values() for i in v)]
+                cards.append((siq.place(rnd, t, theme, q),
+                              [*(i.get("text", i.get("say", "")) for i in shown), q.get("answer", ""), *q.get("accept", []),
+                               *q.get("wrong", []), q.get("comment", ""), q.get("showman", ""), q.get("secret", {}).get("theme", "")]))
+            for where, texts in cards:
+                if any(_finds(answers, text) for text in texts):
+                    report.error(where, "здесь встречается ответ финала", "убери слово или объясни в allow: {final: причина}")
+
+
 def check_sources(pack, report, today=None):
     """У факта есть источник и дата проверки. Источник не нужен там, где факта нет: ответ считает перебор
     или он целиком спрятан в строении текста (structure.gives и есть ответ)."""
@@ -275,14 +315,15 @@ def check_sources(pack, report, today=None):
 
 
 def check_special(pack, report):
-    """Особых вопросов (ставка, секрет, без риска…) — 3–4 на раунд."""
+    """Особых вопросов (ставка, секрет, без риска…) — 4, 5 и 6 по раундам."""
     for rnd in pack.rounds:
         if is_final(rnd):
             continue
         count = sum(q.get("type", "simple") not in ("simple", "withButton")
                     for theme in rnd.data["themes"] for q in theme["questions"])
-        if count not in SPECIAL:
-            report.error(rnd.file, f"особых вопросов {count}, а нужно 3–4", "поправь type: stake, secret, noRisk, forAll…")
+        want = SPECIAL.get(rnd.number, SPECIAL[3])
+        if count != want:
+            report.error(rnd.file, f"особых вопросов {count}, а нужно {want}", "поправь type: stake, secret, noRisk, forAll…")
 
 
 def check_media(pack, report):
@@ -325,11 +366,11 @@ def _run_solver(code, seconds):
 
 def check_solver(pack, report):
     """Ответ задачи совпадает с перебором: последняя строка вывода solve/<файл>.py."""
-    for _, _, q, where in pack.questions():
+    for rnd, _, q, where in pack.questions():
         if "solver" not in q:
             continue
         name = q["solver"]
-        path = pack.dir / "solve" / name
+        path = rnd.dir / "solve" / name
         if "/" in name or "\\" in name or not name.endswith(".py") or not path.is_file():
             report.error(where, f"нет файла solve/{name}", "положи туда перебор .py и напиши одно имя")
             continue
@@ -349,17 +390,38 @@ def check_solver(pack, report):
                          "проверь условие, перебор и ответ")
 
 
-def check_pack(directory, rows):
+def _solo(pack, only):
+    """Тот же пак с одной темой."""
+    for rnd in pack.rounds:
+        for theme, file in zip(rnd.data["themes"], rnd.theme_files):
+            if file == f"{pack.shown}/{only}.yaml":
+                alone = dataclasses.replace(rnd, data={**rnd.data, "themes": [theme]}, theme_files=[file])
+                return dataclasses.replace(pack, rounds=[alone])
+    raise AssertionError(only)  # siq.load уже отказал бы
+
+
+def check_pack(directory, rows, only=None):
+    """only — «r02/t3»: оставить ошибки одной темы; счёт тем и особых за раунд — дело сборки."""
     report = Report()
     try:
-        pack = siq.load(directory)
+        pack = siq.load(directory, only)
     except siq.PackError as e:
         report.errors.append(str(e))
         return report
+    report.notes += pack.skipped
+    solo = _solo(pack, only) if only else pack
     for rule in (check_schema, check_shape, check_filled, check_length, check_false_place, check_leak, check_sources,
                  check_special, check_media, check_structure, check_origin, check_solver):
-        rule(pack, report)
+        rule(solo, report)
+    if only:  # ошибка схемы файла не называет, а в паке из одной темы она может быть только её
+        mine = f"{pack.shown}/{only}.yaml"
+        report.errors = [e.replace(f"{pack.shown}:", f"{mine}:", 1) if "siq_5.xsd" in e or "в XML" in e else e
+                         for e in report.errors]
+    check_final_hint(pack, report)
     check_repeats(pack, rows, report)
+    if only:
+        report.errors = [e for e in report.errors if mine in e]
+        report.notes = [n for n in report.notes if n.startswith(mine) or n in pack.skipped]
     return report
 
 
@@ -368,7 +430,10 @@ def main(argv=None):
     parser.add_argument("packs", nargs="*", type=Path, help="папки паков")
     parser.add_argument("--all", action="store_true", help="все паки из packs/, кроме старых")
     parser.add_argument("--index", type=Path, default=siq.INDEX, help="индекс ответов")
+    parser.add_argument("--theme", help="проверить одну тему пака: r02/t3")
     args = parser.parse_args(argv)
+    if args.theme and (args.all or len(args.packs) != 1):
+        parser.error("--theme — для одного пака: check.py packs/pak-1 --theme r02/t3")
     packs = list(args.packs)
     if args.all:
         for path in sorted(p for p in (siq.ROOT / "packs").iterdir() if p.is_dir()):
@@ -392,7 +457,7 @@ def main(argv=None):
         return 1
     failed = 0
     for path in packs:
-        report = check_pack(path, rows)
+        report = check_pack(path, rows, args.theme)
         for line in report.notes:
             print(f"заметка — {line}")
         for line in report.errors:
