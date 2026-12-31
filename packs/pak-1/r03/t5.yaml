@@ -1,0 +1,121 @@
+name: Газетная утка по-пекински
+mechanic: 9
+comment: "Утка — это враньё, которое напечатали. Все заголовки здесь врут, но настоящие кто-то однажды вынес на полосу, а поддельные подложены. Заголовки даны в переводе, длинные сокращены. Ответ всегда — число."
+questions:
+  - price: 300
+    text: |
+      Газетный зверинец. Четырёх уток подали читателям на завтрак, а пятую сочинили мы: такого заголовка не было. Под каким она номером?
+      1. «Дикие звери вырвались из Центрального парка» — Нью-Йорк, 1874
+      2. «Наконец-то живые моа» — Новая Зеландия, 1874. Это птицы вдвое выше человека, и съели их лет за четыреста до того
+      3. «Странное зрелище на озере Лох-Несс» — шотландский Инвернесс, 1933
+      4. «Живой пингвин с Северного полюса уже в Лондоне» — Лондон, 1909
+      5. «Новые сбросы колорадского жука» — Польша, 1950. Сбрасывают, понятно, американцы, с самолётов
+    duration: 60
+    answer: "4"
+    answer_type: number
+    deviation: "0"
+    comment: "Пингвин ошибся полюсом: на Северном его некому встретить, кроме медведя. Звери из Центрального парка никуда не сбегали: в последнем абзаце газета сама призналась, но дочитали не все. А жук добрался до Польши своим ходом, без лётчиков."
+    showman: "Лишний — пункт 4. Ответ «пингвин» — верно."
+    false_at: [4]
+    checked: 2026-12-31
+    sources:
+      - "1. New York Herald, 9.11.1874, «The Wild Animals Broken Loose from Central Park»: https://en.wikipedia.org/wiki/Central_Park_Zoo — розыгрыш, открыто; слова заголовка — https://hoaxes.org/text/display/the_central_park_zoo_escape_text и https://www.rarenewspapers.com/view/583742, из выдачи поиска"
+      - "2. Cromwell Argus, 6.10.1874, с. 3, «Live Moas at Last»: https://paperspast.natlib.govt.nz/newspapers/CROMARG18741006.2.4 — из выдачи поиска; моа, рост до 3,6 м, вымерли: https://en.wikipedia.org/wiki/Moa — открыто"
+      - "3. Inverness Courier, 2.05.1933, с. 5, «Strange spectacle on Loch Ness»: https://en.wikipedia.org/wiki/Loch_Ness_Monster — открыто"
+      - "4. Выдумка, поиск 31.12.2026: «penguin from the North Pole London zoo 1909 newspaper headline» — нет; ближайшее — пингвин-великан, шутка берлинской газеты 1931 года. На Северном полюсе пингвинов нет: https://en.wikipedia.org/wiki/Penguin — открыто"
+      - "5. Ilustrowany Kurier Polski, 10.07.1950, с. 2, «Nowe zrzuty stonki w NRD»: https://kpbc.umk.pl//Content/254811/PDF/Obiekt-WiMBP-088511.pdf — по снимку в запасе, сам не открывал; кампания и самолёты: https://en.wikipedia.org/wiki/War_against_the_potato_beetle — открыто"
+  - price: 600
+    text: |
+      Утки высокого полёта: всё о небе. Четыре долетели до читателя, одну выпустили мы. Какую? Ответ — номер.
+      1. «Великие астрономические открытия сэра Джона Гершеля» — Нью-Йорк, 1835. Открыты бобры на Луне, ходят на двух ногах
+      2. «Ночью гуляли под полной Луной, утром погасло Солнце: в гостиницах нет мест» — Лиссабон, 1900
+      3. «Пришелец из небесного пространства» — Томск, 1908. Упал у самого поезда, раскалённый, публика сбежалась
+      4. «Радиослушатели в панике: спектакль приняли за правду» — Нью-Йорк, 1938. Многие будто бы бежали от марсиан
+      5. «Авиабаза захватила летающую тарелку» — Розуэлл, 1947
+    duration: 60
+    answer: "2"
+    answer_type: number
+    deviation: "0"
+    comment: "Солнце закрывает Луна, а для этого она должна быть новой. Полная стоит с другой стороны Земли и помешать не может. Само затмение 1900 года в Португалии было. Радиопаника — утка об утке: испугались немногие, остальных напугали газеты."
+    showman: "Лишний — пункт 2. Томская заметка — первая о Тунгусском метеорите: упал он в сотнях вёрст оттуда, а камня у поезда не нашли."
+    false_at: [2]
+    checked: 2026-12-31
+    sources:
+      - "1. The Sun, 25.08.1835: https://en.wikipedia.org/wiki/Great_Moon_Hoax — заголовок и двуногие бобры, открыто"
+      - "2. Выдумка, поиск 31.12.2026: «eclipse 28 de maio de 1900 Lisboa hotéis lua cheia», «ночью полнолуние утром затмение Лиссабон 1900 заголовок» — нет. Затмение 28.05.1900, новолуние, полоса через Португалию: https://en.wikipedia.org/wiki/Solar_eclipse_of_May_28,_1900 — открыто"
+      - "3. «Сибирская жизнь», № 135, 29.06 (12.07).1908, с. 4: Викитека, «Пришелец из небесного пространства (Адрианов)» — заголовок, поезд, раскалённый камень, «по слухам»; из выдачи поиска"
+      - "4. New York Times, 31.10.1938, «Radio Listeners in Panic, Taking War Drama as Fact»: https://en.wikipedia.org/wiki/The_War_of_the_Worlds_(1938_radio_drama) — и заголовок, и то, что паника раздута; открыто"
+      - "5. Roswell Daily Record, 8.07.1947, «RAAF Captures Flying Saucer On Ranch in Roswell Region»: https://en.wikipedia.org/wiki/Roswell_incident — полоса и аэростат, открыто; слова заголовка — ещё и из выдачи"
+  - price: 900
+    text: |
+      Подшивка за полтора века. На этот раз подделок две. Ответ — оба номера слитно, меньший впереди.
+      1. «Живой динозавр в верховьях Амазонки» — Лондон, 1831
+      2. «Атлантику пересекли за три дня!» — Нью-Йорк, 1844. На воздушном шаре
+      3. «Чикаго снесёт старую Китайскую стену» — Денвер, 1899
+      4. «Война окончена» — Лос-Анджелес, 7 ноября 1918
+      5. «Робот разносит кофе в кафе на Стрэнде» — Лондон, 1911
+      6. «Найдены дневники Гитлера» — Гамбург, 1983
+    duration: 60
+    answer: "15"
+    answer_type: number
+    deviation: "0"
+    comment: "У слов тоже есть день рождения. «Динозавра» придумал зоолог Оуэн в 1842 году, «робота» пустил в свет Чапек в пьесе 1920-го. Полёт на шаре сочинил Эдгар По. С миром в 1918-м поспешили на четыре дня. Дневники Гитлера написал фальшивомонетчик от каллиграфии Конрад Куяу."
+    showman: "Лишние — пункты 1 и 5. Засчитать и «51», и «1 и 5»: важны оба номера, а не порядок."
+    false_at: [1, 5]
+    checked: 2026-12-31
+    sources:
+      - "1. Выдумка, поиск 31.12.2026: «living dinosaur Amazon newspaper 1831», «living dinosaur before 1842» — нет; такие сообщения идут с 1880-х. Слово — Оуэн, 1842: https://en.wikipedia.org/wiki/Dinosaur — открыто"
+      - "2. The Sun, 13.04.1844, «The Atlantic Crossed in Three Days!»: https://en.wikipedia.org/wiki/The_Balloon-Hoax — открыто"
+      - "3. Denver Times, 25.06.1899, «Chicago to Demolish the Old Chinese Wall»: https://bheater.substack.com/p/old-wall-must-go — из выдачи поиска; сама утка: https://en.wikipedia.org/wiki/Great_Wall_of_China_hoax — открыто"
+      - "4. Los Angeles Record, 7.11.1918, «War Over»: https://www.rarenewspapers.com/view/609997 — из выдачи поиска; ложное перемирие: https://www.history.com/articles/false-armistice-report-world-war-i-early-celebration — из выдачи"
+      - "5. Выдумка, поиск 31.12.2026: «Robot waiter London cafe headline 1911», «Roboter Oberkellner Wien 1911» — нет; ближайшее — буфеты-автоматы. Слово — пьеса Чапека, 1920: https://en.wikipedia.org/wiki/Robot — открыто"
+      - "6. Stern, апрель 1983, «Hitlers Tagebücher entdeckt»: https://en.wikipedia.org/wiki/Hitler_Diaries — обложка и подделка, открыто; bundesarchiv.de — из выдачи"
+  - price: 1200
+    type: stake
+    text: |
+      Уголок изобретателя. Один прорыв науки мы сочинили, остальные читатель получил свежими, вместе с молоком. Номер подделки?
+      1. «Эдисон изобрёл машину, которая накормит человечество» — Нью-Йорк, 1878. Сырьё: воздух, вода и земля
+      2. «Летательная машина парит три мили навстречу ветру» — Норфолк, 1903, про братьев Райт
+      3. «Помидоры фараона созрели в Кенте» — Лондон, 1924. Семена три тысячи лет ждали в гробнице
+      4. «Феи сфотографированы» — Лондон, 1920. Автор придумал Шерлока Холмса
+      5. «Первый полёт на силе человека удался» — Берлин, 1934. Топливо — дыхание лётчика
+    duration: 60
+    answer: "3"
+    answer_type: number
+    deviation: "0"
+    comment: "Помидор — американец: до Колумба за океан не выезжал, и фараон умер, так и не узнав кетчупа. Эдисон и дующий лётчик — первоапрельские шутки, в обе поверили всерьёз. Райты правда взлетели, но трёх миль не было. Фей вырезали из картона."
+    showman: "Лишний — пункт 3. Знатоку: про горох и пшеницу из гробниц газеты писали не раз, про помидоры такого заголовка не нашлось."
+    false_at: [3]
+    checked: 2026-12-31
+    sources:
+      - "1. New York Daily Graphic, 1.04.1878, «Edison Invents a Machine That Will Feed the Human Race!»: https://atlasobscura.com/articles/thomas-edison-food-machine-hoax ; https://hoaxes.org/af_database/permalink/edisons_food_machine — из выдачи поиска"
+      - "2. Virginian-Pilot, 18.12.1903, «Flying Machine Soars 3 Miles in Teeth of High Wind…»: https://smithsonianeducation.org/educators/lesson_plans/wright/virginia_pilot.html ; https://wright-brothers.org/History_Wing/Wright_Story/Inventing_the_Airplane/December_17_1903/Virginia_Pilot_Story.htm — и отзыв Райтов; из выдачи поиска"
+      - "3. Выдумка, поиск 31.12.2026: «tomato seeds from pharaoh's tomb 1924 Pharaoh's tomatoes Kent» — нет; находятся горох и пшеница. Помидор — из Южной Америки, в Европе с XVI века: https://en.wikipedia.org/wiki/Tomato — открыто"
+      - "4. The Strand Magazine, декабрь 1920, Конан Дойл, «Fairies Photographed»: https://en.wikipedia.org/wiki/Cottingley_Fairies — и картонные феи; открыто"
+      - "5. Berliner Illustrirte Zeitung, 31.03.1934, «Der erste Flug mit Menschenkraft gelungen!»: https://hoaxes.org/af_database/permalink/man_flies_by_own_lung_power — шутка, мотор на выдохе, поверила New York Times; из выдачи поиска, немецкие слова — по снимку в запасе"
+  - price: 1500
+    text: |
+      Теперь наоборот. Все шесть заголовков давно пересказывают, но четыре — байки: такой газеты никто так и не нашёл. Два и правда напечатаны. Какие? Номера слитно, меньший впереди.
+      1. «Людоед вышел из логова» — Париж, 1815, Наполеон бежал с Эльбы
+      2. «Комик съел моего хомячка» — Лондон, 1986
+      3. «Торговец смертью мёртв» — Франция, 1888, Нобеля похоронили по ошибке
+      4. «Туман над Ла-Маншем, континент отрезан» — Лондон, тридцатые годы
+      5. «Марсиане за два года построили два громадных канала» — Нью-Йорк, 1911
+      6. «Небольшое землетрясение в Чили, погибших немного» — Лондон, около 1930
+
+      Подсказка бывалого редактора: байка складнее жизни.
+    duration: 75
+    answer: "25"
+    answer_type: number
+    deviation: "0"
+    comment: "У байки есть мораль: про лесть, совесть, спесь или скуку. А жизнь печатает глупости: хомячка, живого и здорового, — The Sun, марсианских строителей — New York Times. «Людоеда» искали в номерах за март 1815-го: пусто."
+    showman: "Напечатаны пункты 2 и 5. Засчитать и «52», и «2 и 5». Знатоку: «Чили» попало в печать только в пародии 1979 года, а Нобеля французы вправду хоронили раньше срока, но другими словами."
+    false_at: [1, 3, 4, 6]
+    checked: 2026-12-31
+    sources:
+      - "1. Байка: https://bigthink.com/strange-maps/napoleon-cannibal-majesty ; https://thesiecle.com/episode22/ — в «Монитёре» за март 1815 таких заголовков нет; из выдачи поиска"
+      - "2. The Sun, 13.03.1986, «Freddie Starr Ate My Hamster»: https://en.wikipedia.org/wiki/Freddie_Starr — заголовок и опровержение, открыто. Комик умер в 2019 году"
+      - "3. Байка: https://en.wikipedia.org/wiki/Alfred_Nobel — открыто; https://www.smithsonianmag.com/smart-news/blame-sloppy-journalism-for-the-nobel-prizes-1172688/ — подлинника не нашли, из выдачи поиска"
+      - "4. Байка: https://barrypopik.com/blog/fog_in_channel ; https://wordhistories.net/2020/06/03/continent-isolated/ — «probably apocryphal», известна пересказами с 1930 года; из выдачи поиска"
+      - "5. New York Times, 27.08.1911, «Martians Build Two Immense Canals in Two Years»: https://www.sundaymagazine.org/p/martians-build-two-immense-canals-in-two-years — из выдачи поиска; каналов нет: https://en.wikipedia.org/wiki/Martian_canals — открыто"
+      - "6. Байка: https://en.wikipedia.org/wiki/Claud_Cockburn — номера Times с таким заголовком не нашли, есть пародия Not the Times, 1979; открыто"
