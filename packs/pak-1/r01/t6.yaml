@@ -77,7 +77,7 @@ questions:
     answer_type: number
     deviation: "0"
     comment: "Стандарт делает вещи одинаковыми, а с единым ключом сосед войдёт как к себе. Стандарт есть на замки: ГОСТ 5089-2011. Посуда — дело семейное. Чай заваривают дегустаторы: ГОСТ ISO 3103-2013; фигуры разложены для швейных фабрик: ГОСТ 31399-2009."
-    showman: "Лишние — пункты 5 и 8. Засчитать и «85», и «5 и 8» — важны оба номера, а не порядок и запись. Знатоку на «ключи есть в ГОСТе на замки»: размеры — да, единой бородки на все квартиры — нет."
+    showman: "Лишние — пункты 5 и 8. Засчитать и «85», и «5 и 8» — важны оба номера, а не порядок и запись. Знатоку на «ключи есть в ГОСТе на замки»: требования к ключам — да, единой бородки на все квартиры — нет."
     false_at: [5, 8]
     checked: 2026-12-30
     sources:
@@ -145,6 +145,6 @@ questions:
       - "4. ГОСТ Р ИСО 10002-2020, прежде ГОСТ Р ИСО 10002-2007: https://meganorm.ru/Data2/1/4293719/4293719383.htm ; https://www.iso.org/ru/standard/10002 ; https://www.normacs.info/discussions/6154"
       - "5. ГОСТ Р 53999-2010: https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/19/gost_r_53999-2010_natsionalnyy_standart_rossiyskoy.html ; https://rulaws.ru/acts/Pismo-Rosstandarta-ot-08.12.2017-N-20602-OM_03/"
       - "6. Выдумка, поиск 30.12.2026: «ГОСТ почерк врача рецепты требования к почерку», «рецепт неразборчивый почерк какой документ», handwriting prescription ISO BS DIN — нет; ближайшее — ГОСТ Р ИСО 17523-2019, электронные рецепты: https://cn.gostinfo.ru/catalog/Details/?id=6471600"
-      - "6. Правила рецептов — приказ Минздрава от 24.11.2021 № 1094н: https://legalacts.ru/doc/prikaz-minzdrava-rossii-ot-24112021-n-1094n-ob-utverzhdenii/"
+      - "6. Правила рецептов — приказ Минздрава от 24.11.2021 № 1094н: https://www.consultant.ru/document/cons_doc_LAW_401865/"
       - "7. ГОСТ Р 53058-2013, с 01.10.2026 — новая редакция: https://docs.cntd.ru/document/1200107240 ; https://pravo.ppt.ru/prikaz/rosstandart/n-160-st-328465"
       - "8. ГОСТ Р 59404-2021: https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/1/gost_r_59404-2021_natsionalnyy_standart_rossiyskoy.html ; https://www.normacs.info/projects/7137"

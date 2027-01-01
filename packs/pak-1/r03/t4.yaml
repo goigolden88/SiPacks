@@ -100,6 +100,7 @@ questions:
     solver: t4-1200.py
     sources:
       - https://ru.wikipedia.org/wiki/Список_химических_элементов
+      - https://cr.middlebury.edu/Bulgakov/PUBLIC_HTML/C15.html (присказка с «платить»; внешняя проверка 01.01.2027)
       - https://mel.fm/ucheba/uchitelya/9875206-pushkin_memes (присказка; по выдаче поиска)
       - https://epe.lac-bac.gc.ca/100/201/300/toronto_slavic/no61/sites.utoronto.ca/tsq/61/Severskaya61.pdf (присказка; по выдаче поиска)
     checked: 2026-12-31
